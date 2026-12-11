@@ -16,7 +16,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download v1.0 -p 'qareeb-1.0-source.zip' -O source.zip --clobber
+          gh release download v1.0 -p '*source.zip' -O source.zip --clobber
           unzip -q source.zip -d .
           ls -d qareeb-src
 
