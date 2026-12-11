@@ -37,7 +37,6 @@ jobs:
       - name: Configure build
         run: |
           cd qareeb-src
-          sed -i 's/-Xmx1500m/-Xmx4g/' gradle.properties
           sed -i 's/^org.gradle.workers.max=1/org.gradle.workers.max=4/' gradle.properties
           echo "sdk.dir=$ANDROID_HOME" > local.properties
           chmod +x gradlew
@@ -56,7 +55,7 @@ jobs:
           QAREEB_STORE_PASS: ${{ secrets.QAREEB_STORE_PASS }}
           QAREEB_KEY_ALIAS: qareeb
           QAREEB_KEY_PASS: ${{ secrets.QAREEB_STORE_PASS }}
-        run: ./gradlew :app:assembleRelease --no-daemon --stacktrace
+        run: ./gradlew :app:assembleRelease --no-daemon --stacktrace -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g"
 
       - name: Upload APK to the v1.0 release
         env:
